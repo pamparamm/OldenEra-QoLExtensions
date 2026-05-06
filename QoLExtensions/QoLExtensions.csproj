@@ -1,0 +1,67 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <TargetFramework>net6.0</TargetFramework>
+        <Product>Quality of Life Extensions</Product>
+        <Version>1.0.0</Version>
+        <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+        <LangVersion>latest</LangVersion>
+        <RestoreAdditionalProjectSources>
+            https://api.nuget.org/v3/index.json;
+            https://nuget.bepinex.dev/v3/index.json;
+            https://nuget.samboy.dev/v3/index.json
+        </RestoreAdditionalProjectSources>
+        <RootNamespace>QoLExtensions</RootNamespace>
+        <GamePath>E:/Games/SteamLibrary/steamapps/common/Heroes of Might and Magic Olden Era</GamePath>
+        <PackageId>QoLExtensions</PackageId>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="BepInEx.Analyzers" Version="1.0.8">
+            <PrivateAssets>all</PrivateAssets>
+            <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        </PackageReference>
+        <PackageReference Include="BepInEx.Unity.IL2CPP" Version="6.0.0-be.*" IncludeAssets="compile"/>
+        <PackageReference Include="BepInEx.PluginInfoProps" Version="2.1.0" />
+        <PackageReference Include="MicroUtils.HarmonyAnalyzers" Version="1.6.1">
+            <PrivateAssets>all</PrivateAssets>
+            <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        </PackageReference>
+    </ItemGroup>
+
+    <ItemGroup>
+        <Reference Include="Hex" Private="false">
+            <HintPath>$(GamePath)/BepInEx/interop/Hex.dll</HintPath>
+        </Reference>
+        <Reference Include="Il2Cppmscorlib" Private="false">
+            <HintPath>$(GamePath)/BepInEx/interop/Il2Cppmscorlib.dll</HintPath>
+        </Reference>
+        <Reference Include="UnityEngine.CoreModule" Private="false">
+            <HintPath>$(GamePath)/BepInEx/interop/UnityEngine.CoreModule.dll</HintPath>
+        </Reference>
+    </ItemGroup>
+
+    <Target Name="BeforeBuild_CleanOutput" BeforeTargets="BeforeBuild">
+        <RemoveDir Directories="$(OutputPath)"/>
+        <MakeDir Directories="$(OutputPath)"/>
+    </Target>
+
+    <Target Name="PostBuildEvent_CopyToGame" AfterTargets="PostBuildEvent">
+        <PropertyGroup>
+            <GameModPath>$(GamePath)/BepInEx/plugins/$(AssemblyName)</GameModPath>
+        </PropertyGroup>
+        <ItemGroup>
+            <GameModFiles Include="$(OutputPath)/**/*"/>
+        </ItemGroup>
+
+        <Message Text="Copying mod to '$(GameModPath)'..." Importance="high"/>
+
+        <Message Text="Removing previous installation..." Importance="high"/>
+        <RemoveDir Directories="$(GameModPath)"/>
+        <MakeDir Directories="$(GameModPath)"/>
+
+        <Message Text="Copying mod files to plugins folder..." Importance="high"/>
+        <Copy SourceFiles="@(GameModFiles)" DestinationFolder="$(GameModPath)"/>
+
+        <Message Text="Mod was copied sucessfully" Importance="high"/>
+    </Target>
+</Project>
