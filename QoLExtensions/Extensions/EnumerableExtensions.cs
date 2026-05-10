@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-
-namespace QoLExtensions.Extensions;
+﻿namespace QoLExtensions.Extensions;
 
 public static class EnumerableExtensions
 {

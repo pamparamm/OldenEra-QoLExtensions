@@ -1,0 +1,4 @@
+﻿global using MapObjectBehaviour = MonoBehaviourPublicTrloBonoObbaTrBhquadUnique;
+global using MapObjectInstance = ObjectPublicObInbvByInSiLi1MaLiUnique;
+global using MapObjectConfigHolder = ObjectPublicObbvGaSpObBoLi1ReMeUnique;
+global using MapObjectRenderer = ObjectPublicGabsLi1ReMabsLi1InUnique;

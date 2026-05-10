@@ -1,6 +1,6 @@
-﻿namespace QoLExtensions.ObjectHighlighter;
+﻿namespace QoLExtensions.Deobf.MapObjects;
 
-public static class MapObjects
+public static class MapObjectConsts
 {
     public static readonly string[] WeeklyObjectNames =
     [
