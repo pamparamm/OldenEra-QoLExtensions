@@ -8,7 +8,7 @@ public static class MapObjectConsts
         "village", // Village
         "gingerbread_house", // Gingerbread House
         "windmill", // Windmill
-        "shady_den", // Trophy Hunter's Den
+        "mercenary_guild", // Mercenary Guild
 
         "quixs_path", // Quix’s Altar
         "beer_fountain", // Beer Fountain
