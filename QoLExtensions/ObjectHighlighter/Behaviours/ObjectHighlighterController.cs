@@ -85,7 +85,7 @@ public class ObjectHighlighterController : MonoBehaviour
                 if (nameSet.Contains(mapObject.Name) ||
                     prefixSet.Contains(mapObjectPrefix))
                 {
-                    var renderers = mapObject.Renderer.field_Private_List_1_Renderer_0.ToArray();
+                    var renderers = mapObject.Renderer.bsgn.ToArray();
                     result.AddRange(renderers);
                 }
             }

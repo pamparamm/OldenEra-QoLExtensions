@@ -25,18 +25,18 @@ public class MapObjectWrapper
     }
 
     public MapObjectInstance Instance => Behaviour
-        .prop_ObjectPublicObInbvByInSiLi1MaLiUnique_0;
+        .bvml;
 
     public MapObjectConfigHolder ConfigHolder => Instance
-        .prop_ObjectPublicObbvGaSpObBoLi1ReMeUnique_0;
+        .bvmo;
 
     public MapObjectRenderer Renderer => Behaviour
-        .prop_ObjectPublicGabsLi1ReMabsLi1InUnique_0;
+        .bvmn;
 
-    public Map Map => Instance.prop_Map_0;
+    public Map Map => Instance.bvmv;
 
-    public string Name => Instance.prop_GameObject_0.name;
+    public string Name => Instance.bvna.name;
 
     public void Rotate(MapObjectDirection direction) =>
-        Instance.Method_Public_Void_Byte_Boolean_0((byte)direction);
+        Instance.omv((byte)direction);
 }

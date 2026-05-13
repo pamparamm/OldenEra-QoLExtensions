@@ -3,6 +3,7 @@
         <TargetFramework>net6.0</TargetFramework>
         <Product>Quality of Life Extensions</Product>
         <Version>1.0.1</Version>
+        <VersionSuffix>volatile-0.80.14</VersionSuffix>
         <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
         <LangVersion>latest</LangVersion>
         <RestoreAdditionalProjectSources>
